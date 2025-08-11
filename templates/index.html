@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rainfall Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌦️ Predict Rainfall</h1>
+            {% if prediction_text %}
+                <div class="result">{{ prediction_text }}</div><br>
+            {% endif %}
+            <form action="/predict" method="POST">
+                <div class="form-grid">
+                        <div class="form-group">
+                            <label>Day :</label>
+                            <input type="number" name="day" step="any" required min="1" max="366" placeholder="1-366" oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);" >
+                        </div>
+                    {% for field in [
+                        'pressure', 'maxtemp', 'temparature', 'mintemp',
+                        'dewpoint', 'humidity', 'cloud', 'sunshine'
+                        
+                    ] %}
+                        <div class="form-group">
+                            <label>{{ field.capitalize() }}:</label>
+                            <input type="number" name="{{ field }}" step="any" required placeholder="0.00">
+                        </div>
+                    {% endfor %}
+                        <div class="form-group">
+                            <label>winddirection :</label>
+                            <input type="number" class="bn" name="winddirection" step="any" required placeholder="0.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label>windspeed :</label>
+                            <input type="number"  name="windspeed" step="any" required  placeholder="0.00">
+                        </div>
+                </div>
+                <input type="submit"  value="Predict">
+            </form>
+
+
+    </div>
+</body>
+</html>

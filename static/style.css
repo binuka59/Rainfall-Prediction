@@ -1,0 +1,66 @@
+body {
+    font-family: sans-serif;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),url("rain.jpg");
+    background-size: cover;       
+    background-repeat: no-repeat;  
+    background-position: center; 
+
+    
+    padding-top: 50px;
+}
+
+.container {
+    text-align: center;
+    background: rgb(245, 243, 243, 0.5);
+    width: 1100px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(5, 221, 236, 0.8);
+}
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 70px;
+}
+
+.form-group {
+ flex: 1 1 200px;
+}
+.form-group .bn {
+width: 20rem;
+}
+
+input[type="number"] {
+  padding: 10px;
+  padding-top: 2erm;
+  border-radius: .5rem;
+  box-shadow: 0 0 15px rgba(5, 221, 236, 0.6);
+  width: 100%;
+}
+
+
+input[type=submit]
+{
+    width: 40%;
+    padding: 8px;
+    margin-top:40px;
+    border-radius: .5rem;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    background:rgba(5, 221, 236, 0.4) ;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+label
+{
+
+    font-size: 1.3rem;
+   
+}
+
+.result {
+    font-size: 20px;
+    color: rgb(8, 245, 233);
+    margin-top: 20px;
+}
